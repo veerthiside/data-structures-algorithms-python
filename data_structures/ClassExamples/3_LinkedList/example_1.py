@@ -135,21 +135,22 @@
 # 6. insert_at ✅
     
 class Node:
-    def __init__(self, data, next=None):
+    def __init__(self, data, next=None): # __init__ is a constructor (a special method). when an object is created, python runs the following instructions automatically or technically it initialises the object or builds the object. 
         self.data = data
         self.next = next
 
 class LinkedList:
     def __init__(self):
-        self.head = None
+        self.head = None # self.head is a pointer pointing to None
 
-    def insert_at_beginning(self, data):
-        node = Node(data, self.head)
-        self.head = node
+    def insert_at_beginning(self, data): # self tells the method, on which object it is working on. so ll.insert_at_beginning(1) converts to LinkedList.insert_at_beginning(ll, 1)      
+        node = Node(data, self.head) 
+        self.head = node # self.head points towards this newly created 'node'
 
     def print(self):
         if self.head is None:
             print("LinkedList is empty!")
+            return
 
         current_node = self.head
         llstr = ''
@@ -157,7 +158,6 @@ class LinkedList:
         while current_node:
             llstr = llstr + str(current_node.data) + '→'
             current_node = current_node.next
-
         print(llstr)
 
     def insert_at_end(self, data):
@@ -177,11 +177,8 @@ class LinkedList:
             self.insert_at_end(data)
 
     def get_length(self):
-        if self.head is None:
-            print('Linked list is empty.')
-
         count = 0
-        current_node = self.head # here we create another variable that is pointing where self.head is pointing
+        current_node = self.head # here we create another variable that is pointing where self.head is pointing. both current_node and self.head points to the same thing.
         while current_node:
             current_node = current_node.next
             count += 1
@@ -189,11 +186,9 @@ class LinkedList:
         return count
 
     def remove_at(self, index):
-        if self.head is None:
-            print('Linked list is empty.')
 
         if index < 0 or index >= self.get_length():
-            raise Exception('Invalid index!')
+            raise IndexError('Invalid index!')
 
         if index == 0:
             self.head = self.head.next
@@ -211,30 +206,27 @@ class LinkedList:
             current_node = current_node.next
 
     def insert_at(self, index, data):
-        if self.head is None:
-            print('Linked list is empty.')
-        
-        if index < 0 or index >= self.get_length():
-            raise Exception('Invalid index!')
+        if index < 0 or index > self.get_length():
+            raise IndexError('Invalid index!')
 
         if index == 0:
             self.insert_at_beginning(data)
+            return
 
         count = 0
         current_node = self.head
         while current_node:
             if count == index - 1:
-                node = Node(data, current_node.next) # didn't get this part, like since a new node isn't created yet, how current_node.next will point to the address of the new node rather than the next node which was earlier there. - first we are updatin the address in the address part of this new node then we have changed current_node.next to this new node.
+                node = Node(data, current_node.next) # new node first points to the old next node, then current_node.next points to the new node
                 current_node.next = node
                 break
-
-        current_node = current_node.next
-        count += 1
+            current_node = current_node.next
+            count += 1
 
 
 
 if __name__ == '__main__':
-    ll = LinkedList()
+    # ll = LinkedList()
     # ll.insert_at_beginning(3)
     # ll.insert_at_beginning(2)
     # ll.insert_at_beginning(1)
@@ -245,14 +237,30 @@ if __name__ == '__main__':
     # ll.insert_at_end(3)
     # ll.print()
 
-    fruits = ['mango', 'guava', 'figs', 'pineapple']
-    fruitsStr = ll.insert_values(fruits)
-    ll.print()
-    print()
-    print(f"Total length of linked list is {ll.get_length()}.")
-    print()
-    ll.remove_at(1)
-    ll.print()
-    print()
-    ll.insert_at(1, 'banana')
-    ll.print()
+    # fruits = ['mango', 'guava', 'figs', 'pineapple']
+    # ll.insert_values(fruits)
+    # ll.print()
+    # print(f"Total length of linked list is {ll.get_length()}.")
+    # ll.remove_at(1)
+    # ll.print()
+    # ll.insert_at(2, 'banana')
+    # ll.print()
+    # ll.insert_at(0, 'kiwi')
+    # ll.print()
+    # ll.insert_at(1, 'jackfruit')
+    # ll.print()
+    # ll.insert_at(6, 'tomato')
+    # ll.print()
+    # ll.remove_at(6)
+    # ll.print()
+    # additional test cases
+    ll = LinkedList()
+    ll.insert_at(0, 'kiwi')
+    ll.print()          
+    ll.remove_at(0)
+    ll.print()          # LinkedList is empty!   (once, no blank line)
+    try:
+        ll.insert_at(5, 'x')
+    except IndexError as e:
+        print(e)       
+
