@@ -12,13 +12,13 @@ class Node:
     def __init__(self, data, next=None, prev=None):
         self.data = data
         self.next = next
-        self.prev = prev
+        self.prev = prev # this is new
 
 class DoublyLinkedList:
     def __init__(self):
         self.head = None 
 
-    def insert_at_beginning(self, data):  
+    def insert_at_beginning(self, data):  # this is new
         if self.head == None:
             node = Node(data, self.head, None) 
             self.head = node
@@ -27,7 +27,7 @@ class DoublyLinkedList:
             self.head.prev = node
             self.head = node
 
-    def get_last_node(self):
+    def get_last_node(self): # this is new
         currentNode = self.head
 
         while currentNode.next:
@@ -48,7 +48,7 @@ class DoublyLinkedList:
             current_node = current_node.next
         print(dllstr)
 
-    def print_backward(self):
+    def print_backward(self): # this is new
         if self.head is None:
             print("DoublyLinkedList is empty!")
             return 
@@ -61,7 +61,7 @@ class DoublyLinkedList:
             currentNode = currentNode.prev
         print(f"DoublyLinkedList in reverse: {dllstr}")
 
-    def insert_at_end(self, data):
+    def insert_at_end(self, data): # this is new
         if self.head is None:
             self.head = Node(data, None, None)
             return
@@ -86,7 +86,7 @@ class DoublyLinkedList:
 
         return count
 
-    def remove_at(self, index):
+    def remove_at(self, index): # this is new
         if index < 0 or index >= self.get_length():
             raise IndexError('Invalid index!')
 
@@ -99,7 +99,7 @@ class DoublyLinkedList:
         current_node = self.head
 
         while current_node:
-            if count == index:
+            if count == index: # this is different than insert_at()
                 current_node.prev.next = current_node.next
                 if current_node.next:
                     current_node.next.prev = current_node.prev
@@ -108,7 +108,7 @@ class DoublyLinkedList:
             count += 1
             current_node = current_node.next
 
-    def insert_at(self, index, data):
+    def insert_at(self, index, data): # this is new
         if index < 0 or index > self.get_length():
             raise IndexError('Invalid index!')
 
@@ -129,30 +129,6 @@ class DoublyLinkedList:
                 current_node.next = node 
                 break
             current_node = current_node.next
-            count += 1
-
-    # def insert_after_value(self, data_after, data_to_insert):
-    #     # Search for first occurance of data_after value in linked list
-    #     currentNode = self.head
-
-    #     while currentNode:
-    #         if currentNode.data == data_after:
-    #             # Now insert data_to_insert after data_after node
-    #             node = Node(data_to_insert, currentNode.next)
-    #             currentNode.next = node
-    #             return
-    #         currentNode = currentNode.next
-
-    # def remove_by_value(self, data):
-        # Remove first node that contains data
-        count = 0
-        currentNode = self.head
-
-        while currentNode:
-            if currentNode.data == data:
-                self.remove_at(count)
-                return
-            currentNode = currentNode.next
             count += 1
 
 
