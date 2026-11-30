@@ -132,4 +132,3 @@ if __name__ == '__main__':
     ll.insert_at(2,"kiwi")
     ll.print_forward()
 
-
